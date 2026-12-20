@@ -35,3 +35,111 @@ Checking pricing pages, job boards, hackathon rules, or API changelogs manually 
 ---
 
 ## 🏗️ Architecture & Data Model
+
+```text
+┌─────────────────┐       ┌──────────────────────────┐       ┌──────────────────┐
+│  React + Vite   │◄─────►│     Convex Backend       │◄─────►│   Firecrawl API  │
+│  (Vercel Live)  │ Live  │  • Queries & Mutations   │ HTTP  │   (/v2/scrape)   │
+│                 │ Sync  │  • Scraper Action        │       │                  │
+└─────────────────┘       │  • Hourly Cron Job       │       └──────────────────┘
+                          └────────────┬─────────────┘
+                                       │
+                                       ▼
+                        ┌─────────────────────────────┐
+                        │   Convex Database Tables    │
+                        │   • watchers                │
+                        │   • snapshots               │
+                        │   • changes                 │
+                        └─────────────────────────────┘
+
+```
+
+| Table | Purpose |
+| --- | --- |
+| `watchers` | Stores target URL, watcher label, watch prompt, and check status |
+| `snapshots` | Stores captured page content snapshots with timestamps and indexes |
+| `changes` | Stores detected updates, before/after diffs, and read/unread state |
+
+---
+
+## 🛠️ Tech Stack
+
+* **Frontend:** React, Vite, TypeScript
+* **Backend & Real-Time Database:** [Convex](https://convex.dev) (`standing-sardine-260`)
+* **Web Scraping:** [Firecrawl](https://firecrawl.dev)
+* **Scheduling:** Convex Cron Jobs (`convex/crons.ts`)
+* **Deployment:** [Vercel](https://vercel.com) (Frontend) + Convex Cloud (Backend)
+
+---
+
+## 💻 Local Setup & Running
+
+### 1. Clone the repository
+
+```bash
+git clone [https://github.com/panjayashashwini345-hash/smart-web-watcher.git](https://github.com/panjayashashwini345-hash/smart-web-watcher.git)
+cd smart-web-watcher
+
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+
+```
+
+### 3. Configure Convex
+
+```bash
+npx convex dev
+
+```
+
+This will link your Convex project, push the schema and functions, and populate your `.env.local` file automatically.
+
+### 4. Add your Firecrawl API key
+
+```bash
+npx convex env set FIRECRAWL_API_KEY "fc-YOUR-KEY-HERE"
+
+```
+
+### 5. Start the frontend
+
+```bash
+npm run dev
+
+```
+
+Open the local URL printed by Vite (e.g., `http://127.0.0.1:4173/`).
+
+---
+
+## 🌍 Production Deployment
+
+1. **Deploy Convex backend:**
+```bash
+npx convex deploy
+npx convex env set FIRECRAWL_API_KEY "fc-YOUR-KEY-HERE" --prod
+
+```
+
+
+2. **Deploy Frontend on Vercel:**
+* Import the repository (`panjayashashwini345-hash/smart-web-watcher`)
+* **Build Command:** `npm run build`
+* **Output Directory:** `dist`
+* **Environment Variable:** `VITE_CONVEX_URL` = your production Convex Cloud URL
+
+
+
+---
+
+## 🔐 Security Note
+
+No API keys, secrets, or `.env.local` files are committed to this repository. `FIRECRAWL_API_KEY` is stored strictly inside the Convex deployment environment.
+
+---
+
+Made with ☕ by **[Yashashwini Panja](https://www.google.com/search?q=https://github.com/panjayashashwini345-hash)**
