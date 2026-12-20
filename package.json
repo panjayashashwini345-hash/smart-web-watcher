@@ -1,0 +1,37 @@
+{
+  "name": "smart-web-watcher",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "vite",
+    "dev:convex": "convex dev",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "logs": "convex logs",
+    "typecheck": "tsc -p convex && tsc -b --pretty false",
+    "lint": "npm run typecheck && eslint . --report-unused-disable-directives --max-warnings 0 && oxlint src"
+  },
+  "dependencies": {
+    "convex": "^1.52.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@convex-dev/eslint-plugin": "^5.0.1",
+    "@eslint/eslintrc": "^3.3.7",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "oxlint": "^1.98.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vite": "^8.4.4"
+  }
+}
